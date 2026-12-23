@@ -1,4 +1,4 @@
-﻿namespace MVFC.ChaosEngineering.Tests;
+namespace MVFC.ChaosEngineering.Tests;
 
 public sealed class ChaosMiddlewareTests
 {
@@ -54,7 +54,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var faultCount = 0;
         for (var i = 0; i < ITERATIONS; i++)
@@ -82,7 +82,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetOrdersAsync(TestContext.Current.CancellationToken);
 
@@ -94,7 +94,7 @@ public sealed class ChaosMiddlewareTests
     {
         using var host = HostHelper.BuildHost(ChaosPolicy.Disabled);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetOrdersAsync(TestContext.Current.CancellationToken);
 
@@ -112,7 +112,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetOrdersAsync(TestContext.Current.CancellationToken);
 
@@ -130,7 +130,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var act = async () => await api.GetPaymentsAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
         await act.Should().ThrowAsync<Exception>();
@@ -147,7 +147,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var act = async () => await api.GetFactoryAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
         await act.Should().ThrowAsync<Exception>();
@@ -165,7 +165,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var response = await api.GetSlowAsync(TestContext.Current.CancellationToken);
@@ -186,7 +186,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetProductsAsync(TestContext.Current.CancellationToken);
         response.StatusCode.Should().Be(HttpStatusCode.OK);
@@ -203,7 +203,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var sw = Stopwatch.StartNew();
         var response = await api.GetRandomLatencyAsync(TestContext.Current.CancellationToken);
@@ -225,7 +225,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetUnstableAsync(TestContext.Current.CancellationToken);
 
@@ -243,7 +243,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
         var act = async () => await api.GetTimeoutAsync(cts.Token).ConfigureAwait(false);
@@ -262,14 +262,14 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetHeaderChaosAsync(TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         response.Headers.Should().ContainKey("X-Chaos-Injected");
         response.Headers.Should().ContainKey("X-Custom");
-        response.Headers.GetValues("X-Custom").Should().ContainSingle(v => v == "injected");
+        response.Headers!.GetValues("X-Custom").Should().ContainSingle(v => v == "injected");
     }
 
     [Fact]
@@ -283,13 +283,13 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetThrottleAsync(TestContext.Current.CancellationToken);
 
         ((int)response.StatusCode!.Value).Should().Be(429);
         response.Headers.Should().ContainKey("Retry-After");
-        response.Headers.GetValues("Retry-After").Should().ContainSingle(v => v == "5");
+        response.Headers!.GetValues("Retry-After").Should().ContainSingle(v => v == "5");
     }
 
     [Fact]
@@ -303,7 +303,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var act = async () => await api.GetAbortAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
         await act.Should().ThrowAsync<Exception>();
@@ -320,7 +320,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetCorruptBodyAsync(TestContext.Current.CancellationToken);
         var body = response.Content;
@@ -341,7 +341,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetEmptyBodyAsync(TestContext.Current.CancellationToken);
         var body = response.Content;
@@ -361,7 +361,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var sw = Stopwatch.StartNew();
 
@@ -389,7 +389,7 @@ public sealed class ChaosMiddlewareTests
 
         var testServer = host.GetTestServer();
         var client = testServer.CreateClient();
-        var apiRefit = RestService.For<IChaosApi>(client);
+        var apiRefit = RestService.ForGenerated<IChaosApi>(client);
 
         var response = await apiRefit.GetRedirectAsync(TestContext.Current.CancellationToken);
 
@@ -409,7 +409,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var act = async () => await api.GetPartialAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
         await act.Should().ThrowAsync<Exception>();
@@ -426,7 +426,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var sw = Stopwatch.StartNew();
 
@@ -451,7 +451,7 @@ public sealed class ChaosMiddlewareTests
 
         using var host = HostHelper.BuildHost(policy);
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetWrongContentTypeAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
 
@@ -470,7 +470,7 @@ public sealed class ChaosMiddlewareTests
         );
 
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetOrdersAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
 
@@ -500,7 +500,7 @@ public sealed class ChaosMiddlewareTests
             .Build();
 
         await host.StartAsync(TestContext.Current.CancellationToken);
-        var api = RestService.For<IChaosApi>(host.GetTestClient());
+        var api = RestService.ForGenerated<IChaosApi>(host.GetTestClient());
 
         var response = await api.GetOptionsAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
 

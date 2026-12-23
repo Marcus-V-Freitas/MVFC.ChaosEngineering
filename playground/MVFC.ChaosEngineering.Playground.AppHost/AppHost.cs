@@ -1,5 +1,5 @@
-﻿var builder = DistributedApplication.CreateBuilder(args);
+var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddProject<Projects.MVFC_ChaosEngineering_Playground_Api>("chaos-api");
+builder.AddDotnetProject("chaos-api", "../MVFC.ChaosEngineering.Playground.Api/MVFC.ChaosEngineering.Playground.Api.csproj");
 
 await builder.Build().RunAsync().ConfigureAwait(false);

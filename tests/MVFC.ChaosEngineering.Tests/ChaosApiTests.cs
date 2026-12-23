@@ -62,7 +62,7 @@ public sealed class ChaosApiTests(AppHostFixture fixture) : IClassFixture<AppHos
         var response = await _api.GetHeaderChaosAsync(TestContext.Current.CancellationToken).ConfigureAwait(true);
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         response.Headers.Should().ContainKey("X-Chaos-Injected");
-        response.Headers.GetValues("X-Chaos-Scenario").Should().ContainSingle(v => v == "payments-latency");
+        response.Headers!.GetValues("X-Chaos-Scenario").Should().ContainSingle(v => v == "payments-latency");
     }
 
     [Fact]

@@ -72,7 +72,8 @@ Task("Test-Coverage")
     var rgArgs = $"-reports:\"{reportArgs}\" -targetdir:\"{reportDir}\" "
                + "-reporttypes:\"Html;Cobertura;MarkdownSummaryGithub\" "
                + "-assemblyfilters:\"+MVFC.ChaosEngineering*\" "
-               + "-classfilters:\"-*.Tests.*;-*.Playground.*\"";
+               + "-classfilters:\"-*.Tests.*;-*.Playground.*\" "
+               + "-filefilters:\"-*.g.cs;-*/obj/*;-*\\obj\\*\"";
     var rgCode = StartProcess("dotnet", $"tool run reportgenerator -- {rgArgs}");
     if (rgCode != 0)
     {

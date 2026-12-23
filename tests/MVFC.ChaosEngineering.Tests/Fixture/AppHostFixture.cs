@@ -1,4 +1,4 @@
-﻿namespace MVFC.ChaosEngineering.Tests.Fixture;
+namespace MVFC.ChaosEngineering.Tests.Fixture;
 
 public sealed class AppHostFixture : IAsyncLifetime
 {
@@ -14,7 +14,7 @@ public sealed class AppHostFixture : IAsyncLifetime
         await _appHost.StartAsync().ConfigureAwait(false);
 
         _client = _appHost.CreateClient();
-        Api = RestService.For<IChaosApi>(_client);
+        Api = RestService.ForGenerated<IChaosApi>(_client);
     }
 
     public async ValueTask DisposeAsync()

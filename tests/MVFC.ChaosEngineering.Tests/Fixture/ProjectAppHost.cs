@@ -1,6 +1,6 @@
 namespace MVFC.ChaosEngineering.Tests.Fixture;
 
-internal sealed class ProjectAppHost() : DistributedApplicationFactory(typeof(MVFC_ChaosEngineering_Playground_Api))
+internal sealed class ProjectAppHost() : DistributedApplicationFactory(typeof(MVFC_ChaosEngineering_Playground_AppHost))
 {
     protected override void OnBuilderCreating(DistributedApplicationOptions applicationOptions, HostApplicationBuilderSettings hostOptions)
     {

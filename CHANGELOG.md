@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.2] - 2026-12-23
+
+### Changed
+- **Dependency Updates**: Updated Aspire, Refit, MessagePack, YamlDotNet, analyzer, and test dependencies; pinned FluentAssertions to 7.0.0 and aligned ASP.NET Core TestHost versions for .NET 9, 10, and 11.
+- **Aspire AppHost Integration**: Migrated the playground AppHost to the standard .NET SDK and registered the API with `AddDotnetProject`; updated the test factory to launch the AppHost project.
+- **Generated Refit Clients**: Updated tests to use generated Refit clients and adjusted nullable response-header access.
+- **Coverage Reporting**: Excluded generated source files and `obj` outputs from coverage reports.
+
 ## [2.0.1] - 2026-11-13
 
 ### Changed
@@ -174,6 +182,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **100% Test Coverage**: Fully verified library with 100% line and branch coverage.
 - **Comprehensive Documentation**: Complete XML comments and bi-lingual (EN/PT-BR) READMEs.
 
+[2.0.2]: https://github.com/Marcus-V-Freitas/MVFC.ChaosEngineering/compare/v2.0.1...v2.0.2
+[2.0.1]: https://github.com/Marcus-V-Freitas/MVFC.ChaosEngineering/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/Marcus-V-Freitas/MVFC.ChaosEngineering/compare/v1.3.7...v2.0.0
 [1.3.7]: https://github.com/Marcus-V-Freitas/MVFC.ChaosEngineering/compare/v1.3.6...v1.3.7
 [1.3.6]: https://github.com/Marcus-V-Freitas/MVFC.ChaosEngineering/compare/v1.3.5...v1.3.6
